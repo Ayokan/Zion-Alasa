@@ -169,10 +169,17 @@ main{padding-top:110px;max-width:1140px;width:100%}
 .card.p1{z-index:2;transform:translateY(24px) scale(.94);--tint:#d4b0b0}.card.p1::after{opacity:1}
 .card.p2{z-index:1;transform:translateY(48px) scale(.88);--tint:#666}.card.p2::after{opacity:1}
 .card.ph{z-index:0;opacity:0;transform:translateY(-40px) scale(1.02)}
+.card.leave{z-index:2;opacity:0;transform:translateY(-14px) scale(.97);transition:transform .7s var(--expo),opacity .45s ease .3s}
+.card.p0{transition:transform .75s var(--expo),opacity .5s,filter .5s}
 .card .play{z-index:2}
 .dots{display:grid;gap:8px;justify-items:center}
 .dots button{width:6px;height:6px;border-radius:999px;background:var(--pinkSoft);transition:height .3s,background .3s}
-.dots button[aria-current=true]{background:var(--pink);height:22px}
+.dots button{position:relative;overflow:hidden}
+.dots button[aria-current=true]{background:var(--pinkSoft);height:30px}
+.dots button[aria-current=true]::after{content:"";position:absolute;inset:0;background:var(--pink);transform-origin:top;animation:dotFill var(--dwell,5.5s) linear forwards}
+#stack.paused .dots button::after{animation-play-state:paused}
+@keyframes dotFill{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.dots button[aria-current=true]::after{animation:none;transform:none}}
 .smeta{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:0 7%;flex-wrap:wrap}
 .smeta p{margin:0}.smeta .d{color:var(--mute)}.smeta .t{font-size:16px}
 .sbtn{display:flex;gap:12px}
@@ -681,15 +688,20 @@ function renderStack(){if(!$('deck')){
   <div class="smeta"><div><p class="d" id="sD"></p><p class="t" id="sT"></p></div><div class="sbtn"><button class="sx" id="sX" aria-label="Close case studies"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><button class="ssh" id="sS" aria-label="Shuffle"><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h3.5c2.5 0 3.5 2 5 5s2.5 5 5 5H18M1 13h3.5c1.4 0 2.3-.6 3-1.6M12 4.6c.7-1 1.6-1.6 3-1.6H18M15.5 1 18 3l-2.5 2M15.5 11 18 13l-2.5 2"/></svg></button></div></div></div>
   <div class="dots" id="dots" role="group" aria-label="Case studies">${CASES.map((p,i)=>`<button data-di="${i}" aria-label="${esc(p.title)}"></button>`).join('')}</div></div>`;
   $('deck').addEventListener('click',e=>{const c=e.target.closest('.card.p0');if(c){Sonic.play('card.click');openPiece(CASES[si])}});
+  $('dots').addEventListener('animationend',e=>{if(e.target.getAttribute('aria-current')==='true'&&cur==='case-studies'&&!pmOpen&&!document.hidden)step(1,true)});
+  const stk=$('stack'),pause=v=>stk.classList.toggle('paused',v);
+  stk.querySelector('.deck').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')pause(true)});stk.querySelector('.deck').addEventListener('pointerleave',()=>pause(false));
+  stk.addEventListener('focusin',()=>pause(true));stk.addEventListener('focusout',()=>pause(false));
+  document.addEventListener('visibilitychange',()=>pause(document.hidden));
   $('dots').addEventListener('click',e=>{const b=e.target.closest('[data-di]');if(b&&+b.dataset.di!==si){si=+b.dataset.di;Sonic.play('deck.next');paint()}});
   $('sX').addEventListener('click',()=>{Sonic.play('modal.close');location.hash='fun'});
   $('sS').addEventListener('click',()=>{let n=si;while(CASES.length>1&&n===si)n=Math.random()*CASES.length|0;si=n;Sonic.play('deck.shuffle');paint()});
   let sy=null;$('deck').addEventListener('pointerdown',e=>{sy=e.clientY});$('deck').addEventListener('pointerup',e=>{if(sy!==null&&Math.abs(e.clientY-sy)>40){step(e.clientY<sy?1:-1)}sy=null});
   }paint()}
-function step(d){si=(si+d+CASES.length)%CASES.length;Sonic.play('deck.next');paint()}
-function paint(){const n=CASES.length;document.querySelectorAll('#deck .card').forEach((c,i)=>{const k=(i-si+n)%n;c.className='card '+(k<3?'p'+k:'ph');c.tabIndex=k===0?0:-1});
+function step(d,auto){si=(si+d+CASES.length)%CASES.length;if(!auto)Sonic.play('deck.next');paint()}
+function paint(){const n=CASES.length;document.querySelectorAll('#deck .card').forEach((c,i)=>{const k=(i-si+n)%n,was0=c.classList.contains('p0');c.className='card '+(k<3?'p'+k:(was0?'ph leave':'ph'));c.tabIndex=k===0?0:-1});
   document.querySelectorAll('#dots button').forEach((b,i)=>b.setAttribute('aria-current',i===si));
-  const p=CASES[si];$('sD').textContent=p.year+' · '+[...p.t].map(c=>TAGN[c]).join(', ');$('sT').textContent=p.title+'. '+p.kind+'.'}
+  const p=CASES[si];$('sD').textContent=(p.year?p.year+' · ':'')+[...p.t].map(c=>TAGN[c]).join(', ');$('sT').textContent=p.title+'. '+p.kind+'.'}
 document.addEventListener('keydown',e=>{if(cur!=='case-studies'||pmOpen)return;if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();step(1)}else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();step(-1)}else if(e.key==='Enter'&&document.activeElement?.classList.contains('p0')){openPiece(CASES[si])}});
 
 /* ---------- open a piece: case page or project panel ---------- */
