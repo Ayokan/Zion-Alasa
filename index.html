@@ -737,7 +737,11 @@ document.querySelectorAll('.idx a').forEach(a=>a.addEventListener('click',e=>{e.
 
 /* ---------- stamp wall ---------- */
 const INKS=['#ff52c6','#111111','#d9442b','#2f6fe0','#1f8a5b'];const SHAPES=[['seal','Seal'],['round','Round'],['ticket','Ticket']];
-let ink=INKS[0],shape='seal',view={x:0,y:0,s:1},db=null;const stamps=new Map();
+let ink=INKS[0],shape='seal',view={x:0,y:0,s:1},db=null,lastPress=0;const stamps=new Map();
+/* Supabase keeps the shared wall when the site is hosted on its own domain. The publishable key is meant to be public. */
+const SUPA={url:'https://iwnfveutkfiltbhvbpsp.supabase.co',key:'sb_publishable_PzjtAyp_tK-5T4aDZrsXqQ_m1stoECm'};
+const useSupa=!(window.claude&&window.claude.use)&&!!SUPA.url;
+const supaH={apikey:SUPA.key,'Content-Type':'application/json'};
 try{const s=JSON.parse(localStorage.getItem('zion.stamp.me')||'{}');if(s.name)$('stName').value=s.name;if(INKS.includes(s.ink))ink=s.ink;if(SHAPES.some(x=>x[0]===s.shape))shape=s.shape}catch(e){}
 const saveMe=()=>{try{localStorage.setItem('zion.stamp.me',JSON.stringify({name:$('stName').value,ink,shape}))}catch(e){}};
 function tools(){$('inks').innerHTML=INKS.map(c=>`<button style="--c:${c}" data-ink="${c}" aria-pressed="${c===ink}" aria-label="Ink ${c}"></button>`).join('');
@@ -756,10 +760,14 @@ function drawStamp(id,d,isNew){let el=stamps.get(id);if(!el){el=document.createE
   el.textContent=d.name;const sm=document.createElement('small');sm.textContent=d.t?new Date(d.t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';if(d.shape!=='ticket')el.appendChild(sm)}
 function local(){try{return JSON.parse(localStorage.getItem('zion.stamps')||'[]')}catch(e){return[]}}
 function press(cx,cy){const name=$('stName').value.trim();if(!name){$('stNote').textContent='Add your name first, then press anywhere.';$('stName').focus();Sonic.play('error');return}
+  if(Date.now()-lastPress<6000){$('stNote').textContent='Give it a few seconds before your next stamp.';return}lastPress=Date.now();
   const r=board.getBoundingClientRect(),x=(cx-r.left-view.x)/view.s,y=(cy-r.top-view.y)/view.s;
   const d=clean({x,y,name,ink,shape,r:Math.random()*16-8,t:Date.now()}),id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
   drawStamp(id,d,true);Sonic.play('stamp.press');saveMe();
-  if(db){db.doc('stamps/'+id).set(d).then(()=>{$('stNote').textContent='Stamped. Everyone can see it now.'}).catch(()=>{$('stNote').textContent='Stamped here, but it could not be shared just now.'})}
+  if(useSupa){fetch(SUPA.url+'/rest/v1/stamps',{method:'POST',headers:{...supaH,Prefer:'return=representation'},body:JSON.stringify({name:d.name,ink:d.ink,shape:d.shape,x:d.x,y:d.y,r:d.r})})
+    .then(r=>{if(!r.ok)throw r.status;return r.json()}).then(rows=>{const row=rows&&rows[0];if(row&&row.id){const el=stamps.get(id);stamps.delete(id);stamps.set(String(row.id),el)}$('stNote').textContent='Stamped. Everyone can see it now.'})
+    .catch(()=>{$('stNote').textContent='Stamped here, but it could not be shared just now.'})}
+  else   if(db){db.doc('stamps/'+id).set(d).then(()=>{$('stNote').textContent='Stamped. Everyone can see it now.'}).catch(()=>{$('stNote').textContent='Stamped here, but it could not be shared just now.'})}
   else{const l=local();l.push({id,...d});try{localStorage.setItem('zion.stamps',JSON.stringify(l.slice(-200)))}catch(e){}$('stNote').textContent='Stamped. In this preview it is saved on this device.'}}
 let drag=null;const pts=new Map();
 board.addEventListener('pointerdown',e=>{board.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -781,7 +789,12 @@ $('zIn').addEventListener('click',e=>{e.stopPropagation();zoomAt(...bc(),1.25)})
 board.addEventListener('keydown',e=>{const k={ArrowLeft:[40,0],ArrowRight:[-40,0],ArrowUp:[0,40],ArrowDown:[0,-40]}[e.key];if(k){e.preventDefault();view.x+=k[0];view.y+=k[1];applyView()}
   if(e.key==='Enter'||e.key===' '){e.preventDefault();const [x,y]=bc();press(x+(Math.random()*160-80),y+(Math.random()*100-50))}});
 new ResizeObserver(()=>{if(!board.dataset.c&&board.clientWidth){board.dataset.c=1;center()}}).observe(board);
-local().forEach(s=>{const d=clean(s);if(d&&s.id)drawStamp(String(s.id),d)});
+if(!useSupa)local().forEach(s=>{const d=clean(s);if(d&&s.id)drawStamp(String(s.id),d)});
+function supaLoad(first){fetch(SUPA.url+'/rest/v1/stamps?select=id,name,ink,shape,x,y,r,created_at&order=created_at.desc&limit=400',{headers:supaH})
+  .then(r=>{if(!r.ok)throw r.status;return r.json()}).then(rows=>{if(!Array.isArray(rows))return;rows.forEach(w=>{const d=clean({...w,t:Date.parse(w.created_at)});if(d&&!stamps.has(String(w.id)))drawStamp(String(w.id),d,!first)});
+    if(first&&!rows.length)$('stNote').textContent='The wall is empty. Be the first to stamp it.'})
+  .catch(()=>{if(first)$('stNote').textContent='The shared wall could not load right now. Stamps stay on this device.'})}
+if(useSupa){supaLoad(true);setInterval(()=>{if(!document.hidden&&cur==='about')supaLoad(false)},20000)}
 (async()=>{if(!(window.claude&&claude.use))return;try{db=await claude.use('db')}catch(e){db=null}if(!db)return;
   const lt=setTimeout(()=>{$('stNote').textContent='The shared wall is taking a while to load.'},10000);
   try{db.collection('stamps').orderBy('t').limit(400).onSnapshot(snap=>{clearTimeout(lt);const seen=new Set();
