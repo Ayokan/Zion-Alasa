@@ -6,7 +6,7 @@
 <title>Zion Alasa</title>
 <meta name="claude:search" content="Personal portfolio website of a product designer who builds: a minimal grey and white site with work experience, a filterable gallery of product, web and code pieces, case studies, an about page with a crafts photo wall and a shared stamp wall. It has a lights on/off theme switch and an optional Japanese-inspired interface sound system with koto, shakuhachi, taiko and temple bell tones. Like a designer portfolio, personal site or folio.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: quiet, confident, a little playful. A designer's notebook, not a showroom.
    IDEA: a gallery wall in a grey studio, the work hung on it, the lights on a switch, sound on request.
@@ -287,23 +287,44 @@ ol.dec{padding-left:20px;color:var(--soft);max-width:62ch}ol.dec li{margin-botto
 .sthead{display:flex;gap:8px clamp(20px,10vw,140px);align-items:baseline;flex-wrap:wrap;margin:110px 0 22px}
 .sthead h2{font-size:14px;font-weight:500;letter-spacing:.02em;margin:0;text-transform:uppercase}
 .sthead p{margin:0;color:var(--mute);font-size:14px;max-width:46ch}
-.stool{display:flex;gap:14px 22px;align-items:center;flex-wrap:wrap;margin-bottom:12px;font-size:13px}
-.stool input{font:inherit;font-size:16px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;width:200px;min-height:40px}
-.inks,.shapes{display:flex;gap:6px;align-items:center}
-.inks button{width:24px;height:24px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px var(--card)}
-.inks button[aria-pressed=true]{outline:2px solid var(--c);outline-offset:2px}
-.shapes button{height:32px;padding:0 10px;border:1px solid var(--line);border-radius:8px;font-size:12px;color:var(--mute)}
-.shapes button[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
-.board{position:relative;height:clamp(360px,42vw,460px);background:var(--card);border-radius:18px;overflow:hidden;touch-action:none;cursor:crosshair;background-image:radial-gradient(circle,var(--line) 1px,transparent 1.4px);background-size:22px 22px}
-.board.drag{cursor:grabbing}
-.world{position:absolute;left:0;top:0;transform-origin:0 0}
-.st{position:absolute;transform:translate(-50%,-50%) rotate(var(--r));color:var(--c);border:2px solid var(--c);font:500 14px/1.1 Inter,sans-serif;padding:7px 12px;white-space:nowrap;pointer-events:none;mix-blend-mode:multiply;opacity:.92}
-:root[data-lights=off] .st{mix-blend-mode:screen}
-.st.seal{border-radius:6px;font-family:"Instrument Serif",serif;font-style:italic;font-size:19px;border-width:2.5px}
-.st.round{border-radius:50%;width:92px;height:92px;display:grid;place-items:center;text-align:center;white-space:normal;padding:8px;font-size:12px;border-style:double;border-width:4px}
-.st.ticket{border-style:dashed;border-radius:3px;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
-.st small{display:block;font-size:9px;opacity:.75;font-style:normal;font-family:Inter,sans-serif;letter-spacing:.04em}
-.st.new{animation:press .35s cubic-bezier(.2,.8,.2,1)}
+.wall2{position:relative;height:clamp(380px,46vw,560px);border:1px solid var(--line);border-radius:18px;overflow:hidden;background-color:#f7f6f2;background-image:radial-gradient(circle,#d9d6cf 1px,transparent 1.3px);touch-action:none;cursor:crosshair;outline:none}
+.wall2.panning,.wall2.move{cursor:grab}.wall2.panning:active{cursor:grabbing}
+.wall2:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--pink) 45%,transparent)}
+.world2{position:absolute;left:0;top:0;transform-origin:0 0}
+.st2{position:absolute;transform-origin:50% 50%;mix-blend-mode:multiply;pointer-events:none}
+.st2 svg{display:block;width:100%;height:100%}
+.st2.fresh{animation:press2 .42s cubic-bezier(.2,1.4,.4,1)}
+@keyframes press2{0%{transform:var(--rot) scale(1.45);opacity:0}55%{opacity:.95}100%{transform:var(--rot) scale(1);opacity:1}}
+.ghost2{position:absolute;pointer-events:none;opacity:.45;mix-blend-mode:multiply;display:none}
+.zoom2{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;background:#fff;border:1px solid #e2e0da;border-radius:10px;color:#121216}
+.zoom2 button{height:36px;min-width:36px;padding:0 10px;font-size:14px}
+.zoom2 span{min-width:52px;text-align:center;font-variant-numeric:tabular-nums;font-size:13px;border-inline:1px solid #e2e0da}
+.wstatus{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);border:1px solid #e2e0da;border-radius:8px;padding:5px 10px;font-size:13px;color:#6b6b70}
+.wstatus:empty{display:none}
+.bar2{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:14px}
+.seg2{display:flex;background:var(--chip);border-radius:10px;padding:3px}
+.seg2 button{height:36px;padding:0 14px;border-radius:8px;font-size:14px;color:var(--mute)}
+.seg2 button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.bar2 input[type=text]{height:40px;width:160px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:16px Inter,sans-serif;text-transform:uppercase;background:var(--card);color:var(--ink)}
+.file2{height:40px;display:inline-flex;align-items:center;gap:8px;border:1px dashed var(--line);border-radius:10px;padding:0 14px;cursor:pointer;font-size:14px;color:var(--soft)}
+.file2:hover{border-color:var(--ink);color:var(--ink)}
+.file2[hidden]{display:none}
+.file2 input{position:absolute;width:1px;height:1px;opacity:0}
+.file2:focus-within{outline:2px solid var(--pink)}
+.shapes2,.inks2{display:flex;gap:6px}
+.shapes2 button{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px;color:var(--ink)}
+.shapes2 button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.shapes2 svg{width:100%;height:100%}
+.inks2 button{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.08)}
+.inks2 button[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.bar2 .sp{flex:1}
+.btn2{height:40px;padding:0 16px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:14px}
+.btn2.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn2[disabled]{opacity:.45;cursor:default}
+.left2{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.hint2{margin:12px 0 0;color:var(--mute);font-size:13px}
+@media(max-width:700px){.bar2 input[type=text]{width:100%}.bar2 .sp{display:none}}
+@media(prefers-reduced-motion:reduce){.st2.fresh{animation:none}}
 @keyframes press{from{transform:translate(-50%,-50%) rotate(var(--r)) scale(1.6);opacity:0}}
 .zoom{position:absolute;right:12px;bottom:12px;display:flex;gap:4px;background:var(--bg);border-radius:999px;padding:4px}
 .zoom button{width:32px;height:32px;border-radius:50%;font-size:16px}.zoom button:hover{background:var(--chip)}
@@ -322,16 +343,24 @@ ol.dec{padding-left:20px;color:var(--soft);max-width:62ch}ol.dec li{margin-botto
       <h2 class="h3" id="a-crafts">Crafts</h2>
       <div class="crafts" id="crafts"></div>
       <div class="sthead" id="a-stamp"><h2>Stamp wall</h2><p>Leave your mark. Pick a stamp, choose your ink, and press it anywhere on the wall, next to everyone else's.</p></div>
-      <div class="stool">
-        <input id="stName" maxlength="20" placeholder="Your name" aria-label="Name on your stamp" autocomplete="off">
-        <div class="inks" id="inks" role="group" aria-label="Ink"></div>
-        <div class="shapes" id="shapes" role="group" aria-label="Stamp shape"></div>
+      <div class="wall2" id="wall2" tabindex="0" aria-label="Stamp wall. Click to place your stamp, drag to look around. Plus and minus keys zoom.">
+        <div class="world2" id="world2"></div>
+        <div class="ghost2" id="ghost2" aria-hidden="true"></div>
+        <div class="wstatus" id="wstatus" role="status">Loading the wall…</div>
+        <div class="zoom2"><button id="zOut2" aria-label="Zoom out">−</button><span id="zLbl2">100%</span><button id="zIn2" aria-label="Zoom in">+</button><button id="fit2">Fit</button></div>
       </div>
-      <div class="board" id="board" tabindex="0" aria-label="Stamp wall. Click to press your stamp, drag or scroll to move around, pinch or use the buttons to zoom.">
-        <div class="world" id="world"></div>
-        <div class="zoom"><button id="zOut" aria-label="Zoom out">−</button><button id="zReset" aria-label="Reset view">○</button><button id="zIn" aria-label="Zoom in">+</button></div>
+      <div class="bar2">
+        <div class="seg2" role="group" aria-label="Stamp type"><button aria-pressed="true" data-k="name">Name</button><button aria-pressed="false" data-k="img">Image</button></div>
+        <input type="text" id="sName" maxlength="14" placeholder="Your name" aria-label="Name on your stamp" autocomplete="off">
+        <label class="file2" id="fileLbl2" hidden><input type="file" id="sFile" accept="image/*"><span id="fileTxt2">Upload an image</span></label>
+        <div class="shapes2" id="shapes2" role="group" aria-label="Stamp shape"></div>
+        <div class="inks2" id="inks2" role="group" aria-label="Ink colour"></div>
+        <span class="sp"></span>
+        <span class="left2" id="left2"></span>
+        <button class="btn2" id="move2" aria-pressed="false">Move</button>
+        <button class="btn2" id="undo2">Undo</button>
       </div>
-      <p class="stnote" id="stNote" role="status"></p>
+      <p class="hint2">Click the wall to stamp. Drag to look around, pinch or ⌘/Ctrl + scroll to zoom.</p>
     </div>
     <nav class="idx" aria-label="On this page"><a href="#a-me" data-sec="a-me">About me</a><a href="#a-crafts" data-sec="a-crafts">Crafts</a><a href="#a-stamp" data-sec="a-stamp">Stamp</a></nav>
   </div>
@@ -735,72 +764,165 @@ const idxIO=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)docu
 ['a-me','a-crafts','a-stamp'].forEach(i=>idxIO.observe($(i)));
 document.querySelectorAll('.idx a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();Sonic.play('nav.click');$(a.dataset.sec).scrollIntoView({behavior:RM?'auto':'smooth'})}));
 
-/* ---------- stamp wall ---------- */
-const INKS=['#ff52c6','#111111','#d9442b','#2f6fe0','#1f8a5b'];const SHAPES=[['seal','Seal'],['round','Round'],['ticket','Ticket']];
-let ink=INKS[0],shape='seal',view={x:0,y:0,s:1},db=null,lastPress=0;const stamps=new Map();
-/* Supabase keeps the shared wall when the site is hosted on its own domain. The publishable key is meant to be public. */
+/* ---------- stamp wall (the original December design, now shared through Supabase) ---------- */
+{
+const MAX=5,MAXIMG=70000;
+const INKS=[['Postbox red','#c8372d'],['Airmail blue','#2a5fa8'],['Teal','#2b7a7f'],['Forest','#3d7a3a'],['Mustard','#b8862b'],['SIOQ orange','#ff4a1c'],['Ink black','#1d1d22']];
+const SHAPES=['post','air','oval','tag'];
+/* Supabase keeps the wall when the site runs on its own domain. The publishable key is meant to be public. */
 const SUPA={url:'https://iwnfveutkfiltbhvbpsp.supabase.co',key:'sb_publishable_PzjtAyp_tK-5T4aDZrsXqQ_m1stoECm'};
-const useSupa=!(window.claude&&window.claude.use)&&!!SUPA.url;
-const supaH={apikey:SUPA.key,'Content-Type':'application/json'};
-try{const s=JSON.parse(localStorage.getItem('zion.stamp.me')||'{}');if(s.name)$('stName').value=s.name;if(INKS.includes(s.ink))ink=s.ink;if(SHAPES.some(x=>x[0]===s.shape))shape=s.shape}catch(e){}
-const saveMe=()=>{try{localStorage.setItem('zion.stamp.me',JSON.stringify({name:$('stName').value,ink,shape}))}catch(e){}};
-function tools(){$('inks').innerHTML=INKS.map(c=>`<button style="--c:${c}" data-ink="${c}" aria-pressed="${c===ink}" aria-label="Ink ${c}"></button>`).join('');
-  $('shapes').innerHTML=SHAPES.map(([k,v])=>`<button data-shape="${k}" aria-pressed="${k===shape}">${v}</button>`).join('')}
-tools();
-$('inks').addEventListener('click',e=>{const b=e.target.closest('[data-ink]');if(b){ink=b.dataset.ink;tools();saveMe();Sonic.play('tab.switch')}});
-$('shapes').addEventListener('click',e=>{const b=e.target.closest('[data-shape]');if(b){shape=b.dataset.shape;tools();saveMe();Sonic.play('tab.switch')}});
-$('stName').addEventListener('change',saveMe);
-const board=$('board'),world=$('world');
-const applyView=()=>{world.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.s})`;board.style.backgroundPosition=`${view.x}px ${view.y}px`;board.style.backgroundSize=`${22*view.s}px ${22*view.s}px`};
-function center(){view={x:board.clientWidth/2,y:board.clientHeight/2,s:1};applyView()}
-function clean(d){const x=+d.x,y=+d.y;if(!isFinite(x)||!isFinite(y))return null;
-  return{x:Math.max(-5000,Math.min(5000,x)),y:Math.max(-5000,Math.min(5000,y)),name:String(d.name||'Visitor').slice(0,20),ink:INKS.includes(d.ink)?d.ink:INKS[1],shape:SHAPES.some(s=>s[0]===d.shape)?d.shape:'seal',r:Math.max(-12,Math.min(12,+d.r||0)),t:+d.t||0}}
-function drawStamp(id,d,isNew){let el=stamps.get(id);if(!el){el=document.createElement('div');stamps.set(id,el);world.appendChild(el)}
-  el.className='st '+d.shape+(isNew?' new':'');el.style.left=d.x+'px';el.style.top=d.y+'px';el.style.setProperty('--r',d.r+'deg');el.style.setProperty('--c',d.ink);
-  el.textContent=d.name;const sm=document.createElement('small');sm.textContent=d.t?new Date(d.t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';if(d.shape!=='ticket')el.appendChild(sm)}
-function local(){try{return JSON.parse(localStorage.getItem('zion.stamps')||'[]')}catch(e){return[]}}
-function press(cx,cy){const name=$('stName').value.trim();if(!name){$('stNote').textContent='Add your name first, then press anywhere.';$('stName').focus();Sonic.play('error');return}
-  if(Date.now()-lastPress<6000){$('stNote').textContent='Give it a few seconds before your next stamp.';return}lastPress=Date.now();
-  const r=board.getBoundingClientRect(),x=(cx-r.left-view.x)/view.s,y=(cy-r.top-view.y)/view.s;
-  const d=clean({x,y,name,ink,shape,r:Math.random()*16-8,t:Date.now()}),id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-  drawStamp(id,d,true);Sonic.play('stamp.press');saveMe();
-  if(useSupa){fetch(SUPA.url+'/rest/v1/stamps',{method:'POST',headers:{...supaH,Prefer:'return=representation'},body:JSON.stringify({name:d.name,ink:d.ink,shape:d.shape,x:d.x,y:d.y,r:d.r})})
-    .then(r=>{if(!r.ok)throw r.status;return r.json()}).then(rows=>{const row=rows&&rows[0];if(row&&row.id){const el=stamps.get(id);stamps.delete(id);stamps.set(String(row.id),el)}$('stNote').textContent='Stamped. Everyone can see it now.'})
-    .catch(()=>{$('stNote').textContent='Stamped here, but it could not be shared just now.'})}
-  else   if(db){db.doc('stamps/'+id).set(d).then(()=>{$('stNote').textContent='Stamped. Everyone can see it now.'}).catch(()=>{$('stNote').textContent='Stamped here, but it could not be shared just now.'})}
-  else{const l=local();l.push({id,...d});try{localStorage.setItem('zion.stamps',JSON.stringify(l.slice(-200)))}catch(e){}$('stNote').textContent='Stamped. In this preview it is saved on this device.'}}
-let drag=null;const pts=new Map();
-board.addEventListener('pointerdown',e=>{board.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(pts.size===1)drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,moved:false};else drag={pinch:pinchD(),s:view.s,moved:true}});
-board.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(!drag)return;
-  if(drag.pinch){const m=mid();zoomAt(m.x,m.y,drag.s*pinchD()/drag.pinch,true);return}
-  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>5){drag.moved=true;board.classList.add('drag')}
-  if(drag.moved){view.x=drag.vx+dx;view.y=drag.vy+dy;applyView()}});
-const endP=e=>{pts.delete(e.pointerId);if(drag&&!drag.moved&&e.type==='pointerup'&&pts.size===0)press(e.clientX,e.clientY);if(pts.size===0){drag=null;board.classList.remove('drag')}};
-board.addEventListener('pointerup',endP);board.addEventListener('pointercancel',endP);
-function pinchD(){const [a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)||1}
-function mid(){const [a,b]=[...pts.values()];return{x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
-function zoomAt(cx,cy,s,abs){const r=board.getBoundingClientRect(),ns=Math.max(.35,Math.min(2.5,abs?s:view.s*s)),px=cx-r.left,py=cy-r.top;
-  view.x=px-(px-view.x)*ns/view.s;view.y=py-(py-view.y)*ns/view.s;view.s=ns;applyView()}
-board.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey||e.metaKey)zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*(e.deltaMode?.05:.01)));else{const m=e.deltaMode?16:1;view.x-=e.deltaX*m;view.y-=e.deltaY*m;applyView()}},{passive:false});
-const bc=()=>{const r=board.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
-$('zIn').addEventListener('click',e=>{e.stopPropagation();zoomAt(...bc(),1.25)});$('zOut').addEventListener('click',e=>{e.stopPropagation();zoomAt(...bc(),.8)});$('zReset').addEventListener('click',e=>{e.stopPropagation();center()});
-['zIn','zOut','zReset'].forEach(i=>$(i).addEventListener('pointerdown',e=>e.stopPropagation()));
-board.addEventListener('keydown',e=>{const k={ArrowLeft:[40,0],ArrowRight:[-40,0],ArrowUp:[0,40],ArrowDown:[0,-40]}[e.key];if(k){e.preventDefault();view.x+=k[0];view.y+=k[1];applyView()}
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();const [x,y]=bc();press(x+(Math.random()*160-80),y+(Math.random()*100-50))}});
-new ResizeObserver(()=>{if(!board.dataset.c&&board.clientWidth){board.dataset.c=1;center()}}).observe(board);
-if(!useSupa)local().forEach(s=>{const d=clean(s);if(d&&s.id)drawStamp(String(s.id),d)});
-function supaLoad(first){fetch(SUPA.url+'/rest/v1/stamps?select=id,name,ink,shape,x,y,r,created_at&order=created_at.desc&limit=400',{headers:supaH})
-  .then(r=>{if(!r.ok)throw r.status;return r.json()}).then(rows=>{if(!Array.isArray(rows))return;rows.forEach(w=>{const d=clean({...w,t:Date.parse(w.created_at)});if(d&&!stamps.has(String(w.id)))drawStamp(String(w.id),d,!first)});
-    if(first&&!rows.length)$('stNote').textContent='The wall is empty. Be the first to stamp it.'})
-  .catch(()=>{if(first)$('stNote').textContent='The shared wall could not load right now. Stamps stay on this device.'})}
-if(useSupa){supaLoad(true);setInterval(()=>{if(!document.hidden&&cur==='about')supaLoad(false)},20000)}
-(async()=>{if(!(window.claude&&claude.use))return;try{db=await claude.use('db')}catch(e){db=null}if(!db)return;
-  const lt=setTimeout(()=>{$('stNote').textContent='The shared wall is taking a while to load.'},10000);
-  try{db.collection('stamps').orderBy('t').limit(400).onSnapshot(snap=>{clearTimeout(lt);const seen=new Set();
-    snap.docs.forEach(doc=>{const d=clean(doc.data());if(d){seen.add(doc.id);drawStamp(doc.id,d)}});
-    for(const [id,el] of stamps){if(!seen.has(id)&&!local().some(s=>s.id===id)){el.remove();stamps.delete(id)}}
-    if(!snap.docs.length&&!snap.metadata?.fromCache)$('stNote').textContent='The wall is empty. Be the first to stamp it.'},()=>{clearTimeout(lt);$('stNote').textContent='The shared wall could not load. Your stamps stay on this device.';db=null})}catch(e){clearTimeout(lt);db=null}})();
+const inClaude=!!(window.claude&&window.claude.use);
+const H={apikey:SUPA.key,'Content-Type':'application/json'};
+const today=(()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getFullYear()).slice(2)})();
+const uuid=()=>(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}));
+const key=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+
+// ---------- stamp art ----------
+function filt(id,seed){return `<filter id="${id}" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="${seed}" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.9 0 0 0 1.62" result="h"/><feComposite in="SourceGraphic" in2="h" operator="in" result="i"/><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="${seed+3}" result="w"/><feDisplacementMap in="i" in2="w" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>`}
+function fitSize(txt,width,base){return Math.min(base,width/(Math.max(3,txt.length)*0.56))}
+function art(s){
+  const id='f'+String(s.id).replace(/[^a-z0-9]/gi,'').slice(0,12),c=s.ink,T=esc((s.text||'').toUpperCase()),D=esc(s.d||today);
+  const F=`font-family="Oswald,'Arial Narrow',sans-serif" fill="${c}"`;
+  if(s.k==='img'){
+    const W=200,Hh=246,r=7;let holes='';
+    for(let x=r;x<=W;x+=2*r+2){holes+=`<circle cx="${x}" cy="0" r="${r}"/><circle cx="${x}" cy="${Hh}" r="${r}"/>`}
+    for(let y=r;y<=Hh;y+=2*r+2){holes+=`<circle cx="0" cy="${y}" r="${r}"/><circle cx="${W}" cy="${y}" r="${r}"/>`}
+    const cap=T?`<text x="${W/2}" y="226" text-anchor="middle" font-size="${fitSize(T,150,20)}" font-weight="600" letter-spacing="1" ${F}>${T}</text>`:`<text x="${W/2}" y="226" text-anchor="middle" font-size="13" letter-spacing="2" ${F}>${D}</text>`;
+    return {w:W,h:Hh,svg:`<svg viewBox="0 0 ${W} ${Hh}" xmlns="http://www.w3.org/2000/svg"><defs>${filt(id,s.s)}<mask id="m${id}"><rect width="${W}" height="${Hh}" fill="#fff"/><g fill="#000">${holes}</g></mask></defs><g filter="url(#${id})"><g mask="url(#m${id})"><rect x="4" y="4" width="${W-8}" height="${Hh-8}" fill="none" stroke="${c}" stroke-width="9"/><rect x="18" y="18" width="164" height="180" fill="none" stroke="${c}" stroke-width="2"/></g>${s.img?`<image href="${s.img}" x="22" y="22" width="156" height="172" preserveAspectRatio="xMidYMid slice"/>`:''}${cap}</g></svg>`};
+  }
+  if(s.shape==='post'){const fs=fitSize(T,150,40);
+    return {w:240,h:240,svg:`<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg"><defs>${filt(id,s.s)}<path id="a${id}" d="M 28 120 A 92 92 0 0 1 212 120"/><path id="b${id}" d="M 32 120 A 88 88 0 0 0 208 120"/></defs><g filter="url(#${id})"><circle cx="120" cy="120" r="111" fill="none" stroke="${c}" stroke-width="6"/><circle cx="120" cy="120" r="76" fill="none" stroke="${c}" stroke-width="2.5"/><text font-size="15" font-weight="600" letter-spacing="3.5" ${F}><textPath href="#a${id}" startOffset="50%" text-anchor="middle">STAMPED ON ZION'S WALL</textPath></text><text font-size="14" font-weight="500" letter-spacing="3" ${F} dominant-baseline="hanging"><textPath href="#b${id}" startOffset="50%" text-anchor="middle">${D} · ABUJA</textPath></text><text x="120" y="${120+fs*0.36}" text-anchor="middle" font-size="${fs}" font-weight="700" letter-spacing="1" ${F}>${T}</text><text x="20" y="126" font-size="14" ${F}>★</text><text x="208" y="126" font-size="14" ${F}>★</text></g></svg>`}}
+  if(s.shape==='air'){const fs=fitSize(T,190,46);
+    return {w:280,h:170,svg:`<svg viewBox="0 0 280 170" xmlns="http://www.w3.org/2000/svg"><defs>${filt(id,s.s)}</defs><g filter="url(#${id})" ${F}><rect x="4" y="4" width="272" height="162" fill="none" stroke="${c}" stroke-width="5"/><rect x="13" y="13" width="254" height="144" fill="none" stroke="${c}" stroke-width="1.6"/><line x1="13" y1="157" x2="267" y2="13" stroke="${c}" stroke-width="1.6" opacity=".55"/><text x="28" y="42" font-size="15" font-weight="600" letter-spacing="3">PORTFOLIO POST</text><text x="140" y="${100+fs*0.18}" text-anchor="middle" font-size="${fs}" font-weight="700" letter-spacing="1.5">${T}</text><text x="252" y="142" text-anchor="end" font-size="14" letter-spacing="2.5">→ ${D}</text></g></svg>`}}
+  if(s.shape==='oval'){const fs=fitSize(T,170,34);
+    return {w:280,h:178,svg:`<svg viewBox="0 0 280 178" xmlns="http://www.w3.org/2000/svg"><defs>${filt(id,s.s)}</defs><g filter="url(#${id})" ${F}><ellipse cx="140" cy="89" rx="134" ry="83" fill="none" stroke="${c}" stroke-width="5"/><ellipse cx="140" cy="89" rx="122" ry="72" fill="none" stroke="${c}" stroke-width="1.6"/><text x="140" y="44" text-anchor="middle" font-size="14" font-weight="600" letter-spacing="3.5">VISITOR</text><line x1="40" y1="66" x2="240" y2="66" stroke="${c}" stroke-width="2"/><line x1="40" y1="112" x2="240" y2="112" stroke="${c}" stroke-width="2"/><text x="140" y="${89+fs*0.36}" text-anchor="middle" font-size="${fs}" font-weight="700" letter-spacing="2">${T}</text><text x="140" y="140" text-anchor="middle" font-size="14" letter-spacing="3">${D}</text></g></svg>`}}
+  const fs=fitSize(T,150,34);
+  return {w:210,h:240,svg:`<svg viewBox="0 0 210 240" xmlns="http://www.w3.org/2000/svg"><defs>${filt(id,s.s)}</defs><g filter="url(#${id})" ${F}><rect x="4" y="4" width="202" height="232" rx="22" fill="none" stroke="${c}" stroke-width="5"/><text x="30" y="52" font-size="17" font-weight="600">${D.slice(0,2)}</text><text x="180" y="52" text-anchor="end" font-size="17" font-weight="600">${D.slice(3,5)}</text><rect x="86" y="32" width="38" height="26" fill="none" stroke="${c}" stroke-width="2.4"/><path d="M86 32 L105 48 L124 32" fill="none" stroke="${c}" stroke-width="2.4"/><line x1="16" y1="70" x2="194" y2="70" stroke="${c}" stroke-width="2"/><rect x="4" y="88" width="202" height="62" fill="${c}"/><text x="105" y="${119+fs*0.36}" text-anchor="middle" font-size="${fs}" font-weight="700" letter-spacing="1.5" fill="#f7f6f2">${T}</text><line x1="16" y1="168" x2="194" y2="168" stroke="${c}" stroke-width="2" stroke-dasharray="3 5"/><text x="105" y="204" text-anchor="middle" font-size="14" font-weight="600" letter-spacing="2.5">SIOQ POST SERVICE</text></g></svg>`};
+}
+const SCALE=0.72;
+function stampEl(s,fresh){const a=art(s),el=document.createElement('div');el.className='st2'+(fresh?' fresh':'');const w=a.w*SCALE,h=a.h*SCALE;
+  el.style.cssText=`left:${s.x-w/2}px;top:${s.y-h/2}px;width:${w}px;height:${h}px;--rot:rotate(${s.r}deg);transform:rotate(${s.r}deg)`;
+  el.innerHTML=a.svg;el.setAttribute('role','img');el.setAttribute('aria-label',(s.k==='img'?'Image stamp':'Stamp')+(s.text?': '+s.text:''));return el}
+
+// ---------- state and storage ----------
+const st={k:'name',shape:'post',ink:INKS[0][1],img:null,rawImg:null,server:new Map(),mine:[],mode:'local',db:null};
+function valid(s){return s&&typeof s==='object'&&isFinite(+s.x)&&isFinite(+s.y)&&/^#[0-9a-f]{6}$/i.test(s.ink||'')&&(s.k==='img'?(typeof s.img==='string'&&s.img.startsWith('data:image/png;base64,')&&s.img.length<MAXIMG):SHAPES.includes(s.shape))}
+function clean(s){return{id:String(s.id||'').slice(0,40),k:s.k==='img'?'img':'name',shape:s.k==='img'?null:s.shape,ink:s.ink,text:String(s.text||'').slice(0,14),img:s.k==='img'?s.img:null,x:+s.x,y:+s.y,r:Math.max(-15,Math.min(15,+s.r||0)),s:Math.abs(+s.s|0)%999,d:String(s.d||'').slice(0,8)}}
+const MKEY='zion.stampwall.mine';
+function loadMine(){try{const a=JSON.parse(localStorage.getItem(MKEY)||'[]');st.mine=Array.isArray(a)?a.filter(m=>m&&m.id).slice(-MAX):[]}catch(e){st.mine=[]}}
+function saveMine(){try{localStorage.setItem(MKEY,JSON.stringify(st.mine))}catch(e){}}
+const setStatus=t=>{$('wstatus').textContent=t};
+
+// ---------- view: pan and zoom ----------
+const wall=$('wall2'),world=$('world2'),ghost=$('ghost2'),view={x:0,y:0,z:1};
+function applyView(){world.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.z})`;const g=22*view.z;wall.style.backgroundSize=`${g}px ${g}px`;wall.style.backgroundPosition=`${view.x}px ${view.y}px`;$('zLbl2').textContent=Math.round(view.z*100)+'%';updateGhost()}
+function zoomAt(f,cx,cy){const nz=Math.max(.2,Math.min(3,view.z*f)),k=nz/view.z;view.x=cx-(cx-view.x)*k;view.y=cy-(cy-view.y)*k;view.z=nz;applyView()}
+const center=()=>{const r=wall.getBoundingClientRect();return[r.width/2,r.height/2]};
+function all(){const o=[...st.server.values()];st.mine.forEach(m=>{if(m.s&&!st.server.has(m.id))o.push(m.s)});return o}
+function fit(){const list=all(),r=wall.getBoundingClientRect();if(!r.width)return;
+  if(!list.length){view.z=1;view.x=r.width/2;view.y=r.height/2;return applyView()}
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;list.forEach(s=>{x0=Math.min(x0,s.x-110);y0=Math.min(y0,s.y-110);x1=Math.max(x1,s.x+110);y1=Math.max(y1,s.y+110)});
+  const z=Math.max(.2,Math.min(1.4,Math.min(r.width/(x1-x0),r.height/(y1-y0))*0.9));view.z=z;view.x=r.width/2-(x0+x1)/2*z;view.y=r.height/2-(y0+y1)/2*z;applyView()}
+$('zIn2').onclick=()=>zoomAt(1.25,...center());$('zOut2').onclick=()=>zoomAt(.8,...center());$('fit2').onclick=fit;
+
+// ---------- render ----------
+const drawn=new Map();
+function render(freshId){const list=all(),seen=new Set();
+  list.forEach(s=>{seen.add(s.id);if(!drawn.has(s.id)){const el=stampEl(s,s.id===freshId);world.appendChild(el);drawn.set(s.id,el)}});
+  for(const [id,el] of drawn){if(!seen.has(id)){el.remove();drawn.delete(id)}}
+  const n=MAX-st.mine.length;$('left2').textContent=n>0?`${n} of ${MAX} stamps left`:'All stamps used';$('undo2').disabled=!st.mine.length}
+
+// ---------- backends ----------
+async function supaLoad(first){
+  try{const r=await fetch(SUPA.url+'/rest/v1/stamps?select=id,k,shape,ink,text,img,x,y,r,s,d,created_at&order=created_at.desc&limit=500',{headers:H});if(!r.ok)throw r.status;
+    const rows=await r.json();const m=new Map();(Array.isArray(rows)?rows:[]).filter(valid).forEach(s=>{const c=clean(s);m.set(c.id,c)});st.server=m;
+    st.mine=st.mine.filter(x=>m.has(x.id)||(x.s&&Date.now()-x.t<60000));saveMine();render();setStatus('');if(first)fit()}
+  catch(e){if(first)setStatus('The wall can’t be reached right now.')}}
+async function connect(){loadMine();render();fit();
+  if(!inClaude){st.mode='supa';await supaLoad(true);setInterval(()=>{if(!document.hidden&&cur==='about')supaLoad(false)},20000);return}
+  const t=setTimeout(()=>setStatus('Saved in this browser only'),10000);
+  try{const db=await window.claude.use('db');if(!db){clearTimeout(t);st.mode='local';st.mine.forEach(m=>m.s&&st.server.set(m.id,m.s));render();return setStatus('Saved in this browser only')}
+    st.db=db;st.mode='claude';let first=true;
+    db.collection('stamps2').onSnapshot(snap=>{clearTimeout(t);setStatus('');const m=new Map();snap.docs.forEach(d=>{const v=d.data();if(valid(v)){const c=clean({...v,id:d.id});m.set(c.id,c)}});st.server=m;render();if(first){first=false;fit()}},()=>{clearTimeout(t);setStatus('The wall can’t be reached right now.')})}
+  catch(e){clearTimeout(t);setStatus('Saved in this browser only')}}
+async function save(s,undoKey){
+  if(st.mode==='supa'){const r=await fetch(SUPA.url+'/rest/v1/stamps',{method:'POST',headers:{...H,Prefer:'return=minimal'},body:JSON.stringify({id:s.id,k:s.k,shape:s.shape,ink:s.ink,text:s.text,img:s.img,x:s.x,y:s.y,r:s.r,s:s.s,d:s.d,undo_key:undoKey})});if(!r.ok)throw r.status;st.server.set(s.id,s)}
+  else if(st.mode==='claude'){const {id,...v}=s;await st.db.doc('stamps2/'+id).set(v)}
+  else st.server.set(s.id,s)}
+async function remove(m){
+  if(st.mode==='supa'){const r=await fetch(SUPA.url+'/rest/v1/rpc/undo_stamp',{method:'POST',headers:H,body:JSON.stringify({stamp_id:m.id,key:m.key})});if(!r.ok)throw r.status}
+  else if(st.mode==='claude'){await st.db.doc('stamps2/'+m.id).delete()}
+  st.server.delete(m.id)}
+
+// ---------- controls ----------
+const ICON={post:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor"/></svg>',air:'<svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" fill="none" stroke="currentColor" stroke-width="2"/><line x1="3" y1="17" x2="21" y2="7" stroke="currentColor"/></svg>',oval:'<svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>',tag:'<svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="9" width="14" height="5" fill="currentColor"/></svg>'};
+const LBL={post:'Round postmark',air:'Airmail rectangle',oval:'Oval',tag:'Ticket'};
+$('shapes2').innerHTML=SHAPES.map(sh=>`<button data-s="${sh}" aria-pressed="${sh===st.shape}" aria-label="${LBL[sh]}" title="${LBL[sh]}">${ICON[sh]}</button>`).join('');
+$('inks2').innerHTML=INKS.map(([n,c])=>`<button data-c="${c}" aria-pressed="${c===st.ink}" aria-label="${n} ink" title="${n}" style="background:${c}"></button>`).join('');
+try{const p=JSON.parse(localStorage.getItem('zion.stampwall.pref')||'{}');if(SHAPES.includes(p.shape))st.shape=p.shape;if(INKS.some(i=>i[1]===p.ink))st.ink=p.ink;if(p.name)$('sName').value=String(p.name).slice(0,14);
+  [...$('shapes2').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===st.shape));[...$('inks2').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===st.ink))}catch(e){}
+const savePref=()=>{try{localStorage.setItem('zion.stampwall.pref',JSON.stringify({shape:st.shape,ink:st.ink,name:$('sName').value}))}catch(e){}};
+$('shapes2').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.shape=b.dataset.s;[...$('shapes2').children].forEach(x=>x.setAttribute('aria-pressed',x===b));savePref();Sonic.play('tab.switch');updateGhost()};
+$('inks2').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.ink=b.dataset.c;[...$('inks2').children].forEach(x=>x.setAttribute('aria-pressed',x===b));if(st.rawImg)inkImage(st.rawImg);savePref();Sonic.play('tab.switch');updateGhost()};
+document.querySelector('.seg2').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.k=b.dataset.k;document.querySelectorAll('.seg2 button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('fileLbl2').hidden=st.k!=='img';$('shapes2').style.display=st.k==='img'?'none':'flex';$('sName').placeholder=st.k==='img'?'Caption (optional)':'Your name';Sonic.play('tab.switch');updateGhost()};
+$('sName').addEventListener('input',()=>{updateGhost();savePref()});
+$('move2').onclick=()=>{const on=$('move2').getAttribute('aria-pressed')!=='true';$('move2').setAttribute('aria-pressed',on);wall.classList.toggle('move',on);$('move2').classList.toggle('dark',on);Sonic.play('tab.switch')};
+$('undo2').onclick=async()=>{const m=st.mine[st.mine.length-1];if(!m)return;try{await remove(m);st.mine.pop();saveMine();render();Sonic.play('modal.close');setStatus('')}catch(e){setStatus('Couldn’t undo that stamp just now.');Sonic.play('error')}};
+
+// image -> one ink, dithered like a rubber stamp
+$('sFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{st.rawImg=im;inkImage(im);$('fileTxt2').textContent='Image ready, click the wall';Sonic.play('tab.switch');updateGhost()};im.onerror=()=>{setStatus('That image could not be used. Try a JPG or PNG.');Sonic.play('error')};im.src=rd.result};rd.readAsDataURL(f)});
+function inkImage(im){const W=156,Hh=172,cv=document.createElement('canvas');cv.width=W;cv.height=Hh;const x=cv.getContext('2d');
+  const s=Math.max(W/im.width,Hh/im.height);x.drawImage(im,(W-im.width*s)/2,(Hh-im.height*s)/2,im.width*s,im.height*s);
+  const d=x.getImageData(0,0,W,Hh),p=d.data,g=new Float32Array(W*Hh);let mn=255,mx=0;
+  for(let i=0;i<W*Hh;i++){const v=.3*p[i*4]+.59*p[i*4+1]+.11*p[i*4+2];g[i]=v;mn=Math.min(mn,v);mx=Math.max(mx,v)}
+  for(let i=0;i<W*Hh;i++)g[i]=(g[i]-mn)/Math.max(1,mx-mn)*255;
+  const ink=st.ink,R=parseInt(ink.slice(1,3),16),G=parseInt(ink.slice(3,5),16),B=parseInt(ink.slice(5,7),16);
+  for(let y=0;y<Hh;y++)for(let xx=0;xx<W;xx++){const i=y*W+xx,o=g[i],n=o<128?0:255,er=o-n;g[i]=n;
+    if(xx+1<W)g[i+1]+=er*7/16;if(y+1<Hh){if(xx>0)g[i+W-1]+=er*3/16;g[i+W]+=er*5/16;if(xx+1<W)g[i+W+1]+=er/16}
+    p[i*4]=R;p[i*4+1]=G;p[i*4+2]=B;p[i*4+3]=n===0?255:0}
+  x.putImageData(d,0,0);st.img=cv.toDataURL('image/png')}
+
+// ghost: a live preview of your stamp under the pointer
+function draft(x,y){return{id:'g'+Date.now().toString(36),k:st.k,shape:st.shape,ink:st.ink,text:($('sName').value||'').trim().slice(0,14)||(st.k==='name'?'VISITOR':''),img:st.img,x,y,r:+(Math.random()*16-8).toFixed(1),s:Math.floor(Math.random()*900),d:today}}
+let gR=-4;
+function updateGhost(){const a=art({...draft(0,0),id:'ghost',r:gR});ghost.innerHTML=st.k==='img'&&!st.img?'':a.svg;ghost.style.width=a.w*SCALE*view.z+'px';ghost.style.height=a.h*SCALE*view.z+'px';ghost.style.transform=`rotate(${gR}deg)`}
+updateGhost();
+
+// pointer: click to stamp, drag to pan, pinch to zoom
+const ptrs=new Map();let pan=null,pinch=null,down=null,space=false;
+const loc=e=>{const r=wall.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+wall.addEventListener('pointerdown',e=>{if(e.target.closest('.zoom2'))return;wall.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,loc(e));
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:view.z};pan=null;down=null;return}
+  const [x,y]=loc(e);if(space||e.button===1||$('move2').getAttribute('aria-pressed')==='true'){pan={x,y,vx:view.x,vy:view.y};wall.classList.add('panning');return}
+  down={x,y,vx:view.x,vy:view.y,moved:false}});
+wall.addEventListener('pointermove',e=>{const [x,y]=loc(e);if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,[x,y]);
+  if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt(pinch.z*d/pinch.d/view.z,(a[0]+b[0])/2,(a[1]+b[1])/2);return}
+  if(pan){view.x=pan.vx+x-pan.x;view.y=pan.vy+y-pan.y;applyView();return}
+  if(down){if(Math.hypot(x-down.x,y-down.y)>6)down.moved=true;if(down.moved){view.x=down.vx+x-down.x;view.y=down.vy+y-down.y;applyView()}}
+  const showG=e.pointerType==='mouse'&&!pan&&!(down&&down.moved)&&!space&&st.mine.length<MAX&&$('move2').getAttribute('aria-pressed')!=='true'&&!(st.k==='img'&&!st.img);
+  ghost.style.display=showG?'block':'none';if(showG){ghost.style.left=x-parseFloat(ghost.style.width)/2+'px';ghost.style.top=y-parseFloat(ghost.style.height)/2+'px'}});
+wall.addEventListener('pointerleave',()=>ghost.style.display='none');
+function end(e){ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(pan){pan=null;wall.classList.remove('panning');return}
+  if(down&&!down.moved)place((down.x-view.x)/view.z,(down.y-view.y)/view.z);down=null}
+wall.addEventListener('pointerup',end);wall.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);pinch=null;pan=null;down=null});
+let busy=false;
+async function place(wx,wy){
+  if(st.mine.length>=MAX){setStatus(`You've used all ${MAX} stamps. Undo one to move it.`);Sonic.play('error');return}
+  if(st.k==='img'&&!st.img){setStatus('Upload an image first.');Sonic.play('error');return}
+  if(busy)return;busy=true;
+  const s=clean({...draft(Math.round(wx),Math.round(wy)),r:gR,id:uuid()});gR=+(Math.random()*16-8).toFixed(1);updateGhost();
+  const k=key();st.mine.push({id:s.id,key:k,s,t:Date.now()});saveMine();st.server.set(s.id,s);render(s.id);Sonic.play('stamp.press');
+  try{await save(s,k);setStatus('')}catch(e){st.server.delete(s.id);st.mine=st.mine.filter(m=>m.id!==s.id);saveMine();render();setStatus('That stamp didn’t save. Try again in a moment.');Sonic.play('error')}
+  busy=false}
+wall.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();const [x,y]=loc(e);zoomAt(Math.exp(-e.deltaY*0.01),x,y)}},{passive:false});
+addEventListener('keydown',e=>{if(e.code==='Space'&&document.activeElement.tagName!=='INPUT'&&wall.matches(':hover')){space=true;wall.classList.add('move');e.preventDefault()}});
+addEventListener('keyup',e=>{if(e.code==='Space'){space=false;if($('move2').getAttribute('aria-pressed')!=='true')wall.classList.remove('move')}});
+wall.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='='){zoomAt(1.2,...center())}else if(e.key==='-'){zoomAt(.83,...center())}else if(e.key==='0'){fit()}
+  else if(e.key==='Enter'){e.preventDefault();const [x,y]=center();place((x-view.x)/view.z,(y-view.y)/view.z)}});
+new ResizeObserver(()=>{if(!wall.dataset.ready&&wall.clientWidth){wall.dataset.ready=1;fit()}}).observe(wall);
+applyView();connect();
+}
+
 
 route();
 }
