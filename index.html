@@ -120,7 +120,7 @@ main{padding-top:110px;max-width:1140px;width:100%}
 </style>
 <section class="page" id="p-work" aria-label="Work">
   <div class="hero">
-    <h1 data-words>Zion <img class="pill" src="assets/crafts/img-6759.webp" alt="Portrait of Zion" width="1400" height="1867"> Alasa is a <span class="it">product designer</span> who builds for fun.</h1>
+    <h1 data-words>Zion <img class="pill" src="crafts/img-6759.webp" alt="Portrait of Zion" width="1400" height="1867"> Alasa is a <span class="it">product designer</span> who builds for fun.</h1>
     <div class="meta">
       <div><p class="lab">Currently</p><p>Designing @ <b>Victoria Bros</b> remotely</p></div>
       <div><p class="lab">Little more</p><p>On the side I am building <b>Loyelex</b>, a Law Tech company.<br>Have something in mind? Send a mail to <button class="mail" data-copy>zionalasa@gmail.com.</button></p></div>
@@ -519,7 +519,7 @@ const EMAIL='zionalasa@gmail.com';
 const SOCIAL=[['instagram',''],['linkedin',''],['email','copy'],['x','https://x.com/ZionAyokanmi']];
 const TAGN={C:'Code',E:'Exploration',P:'Product',W:'Web'};
 const toast=(m)=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),1800)};
-const A=p=>'assets/'+p;
+const A=p=>p;
 const isLong=(w,h)=>w>=1300&&h/w>1.5;
 /* ---------- intro loader, once per visit ---------- */
 const ld=$('loader');let seenL=null,LDELAY=0;try{seenL=sessionStorage.getItem('zion.l')}catch(e){}
@@ -721,7 +721,7 @@ function renderCase(id){const c=CASES_DATA[id],i=CASE_IDS.indexOf(id),nx=CASE_ID
     <h3>Project info</h3><p>${esc(c.info)}</p><div class="meta-t">${c.meta.map(([a,b])=>`<span>${esc(a)}</span><b>${esc(b)}</b>`).join('')}</div>
     <h3>Credits</h3><div class="cred">${c.credits.map(([a,b])=>`<span>${esc(a)}</span><b>${esc(b)}</b>`).join('')}</div></aside></div>`;
   if(RM)$('p-case').querySelectorAll('[data-mr]').forEach(e=>e.dataset.mr='1');
-  $('p-case').querySelectorAll('.flow img,.shot img').forEach(im=>im.closest('.flow,figure')?.addEventListener('click',()=>{const all=[...$('p-case').querySelectorAll('.cmedia img,.shot img,.flow img')].map(x=>[x.getAttribute('src').slice(7),+x.getAttribute('width'),+x.getAttribute('height'),x.closest('figure')?.querySelector('figcaption')?.textContent||x.closest('.flow')?.querySelector('span')?.textContent||'']);
+  $('p-case').querySelectorAll('.flow img,.shot img').forEach(im=>im.closest('.flow,figure')?.addEventListener('click',()=>{const all=[...$('p-case').querySelectorAll('.cmedia img,.shot img,.flow img')].map(x=>[x.getAttribute('src').replace(/^assets\//,''),+x.getAttribute('width'),+x.getAttribute('height'),x.closest('figure')?.querySelector('figcaption')?.textContent||x.closest('.flow')?.querySelector('span')?.textContent||'']);
     const k=all.findIndex(a=>A(a[0])===im.getAttribute('src'));pmShow({title:c.title,tags:c.tags,info:c.info,items:all,list:null,id},Math.max(0,k),im)}))}
 
 /* ---------- about page ---------- */
